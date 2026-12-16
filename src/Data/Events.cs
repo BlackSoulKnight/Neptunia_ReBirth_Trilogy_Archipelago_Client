@@ -15,6 +15,8 @@ namespace Nep3ArchipelagoClient.Data
 
         public void AddEvent(short eventID)
         {
+            if (UnlockedEvents.Contains(eventID))
+                return;
             Mod.APClient.SaveEvent(eventID);
             UnlockedEvents.Add(eventID);
         }
